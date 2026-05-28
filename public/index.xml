@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>欢迎来到创作者工具箱 on 创作者工具箱 - 免费在线图片/文件工具</title>
+    <link>http://localhost:1313/</link>
+    <description>Recent content in 欢迎来到创作者工具箱 on 创作者工具箱 - 免费在线图片/文件工具</description>
+    <generator>Hugo</generator>
+    <language>zh-cn</language>
+    <lastBuildDate>Thu, 28 May 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>免费图片压缩工具</title>
+      <link>http://localhost:1313/tools/image-compressor/</link>
+      <pubDate>Thu, 28 May 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/tools/image-compressor/</guid>
+      <description>&lt;h2 id=&#34;图片压缩&#34;&gt;图片压缩&lt;/h2&gt;
+&lt;p&gt;上传图片，自动压缩并下载。所有处理均在您的浏览器中完成，不会上传到任何服务器。&lt;/p&gt;
+&lt;div class=&#34;image-compressor&#34; style=&#34;max-width:600px; margin:2rem auto;&#34;&gt;
+    &lt;input type=&#34;file&#34; id=&#34;imageInput&#34; accept=&#34;image/jpeg,image/png&#34; style=&#34;margin-bottom:1rem;&#34;&gt;
+    &lt;canvas id=&#34;outputCanvas&#34; style=&#34;display:none;&#34;&gt;&lt;/canvas&gt;
+    &lt;div id=&#34;result&#34;&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;script&gt;
+    document.getElementById(&#39;imageInput&#39;).addEventListener(&#39;change&#39;, function(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const img = new Image();
+            img.onload = function() {
+                const canvas = document.getElementById(&#39;outputCanvas&#39;);
+                canvas.width = img.width;
+                canvas.height = img.height;
+                const ctx = canvas.getContext(&#39;2d&#39;);
+                ctx.drawImage(img, 0, 0);
+                
+                const compressedDataUrl = canvas.toDataURL(&#39;image/jpeg&#39;, 0.7);
+                const resultDiv = document.getElementById(&#39;result&#39;);
+                resultDiv.innerHTML = `&lt;img src=&#34;${compressedDataUrl}&#34; style=&#34;max-width:100%; margin-top:1rem;&#34;&gt;&lt;br&gt;&lt;a href=&#34;${compressedDataUrl}&#34; download=&#34;compressed.jpg&#34; class=&#34;download-btn&#34;&gt;⬇️ 下载压缩后的图片&lt;/a&gt;`;
+            };
+            img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    });
+&lt;/script&gt;</description>
+    </item>
+  </channel>
+</rss>

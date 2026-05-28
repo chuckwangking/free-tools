@@ -1,0 +1,114 @@
+/* 全局颜色变量 */
+:root {
+    --primary: #3b82f6;      /* 主色调：蓝色 */
+    --primary-dark: #2563eb;
+    --secondary: #10b981;    /* 辅助色：翠绿 */
+    --gray-light: #f3f4f6;
+    --gray-border: #e5e7eb;
+    --text-dark: #1f2937;
+    --text-light: #6b7280;
+}
+
+/* 页面整体最大宽度留白更多 */
+.main {
+    max-width: 1200px !important;
+}
+
+/* 文章内容区域增加舒适的行距和字号 */
+.post-content {
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+/* 工具容器卡片样式（适用于任何工具页面） */
+.image-compressor, .tool-container {
+    background: white;
+    border-radius: 1.5rem;
+    box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.08);
+    padding: 2rem;
+    margin: 2rem 0;
+    border: 1px solid var(--gray-border);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.image-compressor:hover, .tool-container:hover {
+    box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.15);
+}
+
+/* 文件上传输入框美化 */
+input[type="file"] {
+    border: 2px dashed var(--gray-border);
+    border-radius: 1rem;
+    padding: 1rem;
+    width: 100%;
+    background: var(--gray-light);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 0.9rem;
+}
+input[type="file"]:hover {
+    border-color: var(--primary);
+    background: #fff;
+}
+
+/* 下载按钮样式 */
+.download-btn, a[download] {
+    display: inline-block;
+    background: var(--primary);
+    color: white !important;
+    padding: 0.6rem 1.2rem;
+    border-radius: 2rem;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background 0.2s, transform 0.1s;
+    margin-top: 1rem;
+}
+.download-btn:hover, a[download]:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+/* 首页欢迎区域的特殊样式 */
+.home-info {
+    background: linear-gradient(135deg, #f0f9ff 0%, #e6f7f0 100%);
+    border-radius: 2rem;
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+
+/* 工具列表页卡片式布局（如果之后用列表） */
+.tools-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+.tool-card {
+    background: white;
+    border-radius: 1.25rem;
+    padding: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    border: 1px solid var(--gray-border);
+    transition: all 0.2s;
+}
+.tool-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 25px -12px rgba(0,0,0,0.1);
+}
+.tool-card h3 {
+    margin-top: 0;
+    color: var(--primary-dark);
+}
+.tool-card a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .image-compressor, .tool-container {
+        padding: 1.2rem;
+    }
+    .post-content {
+        font-size: 1rem;
+    }
+}

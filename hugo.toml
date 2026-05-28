@@ -1,0 +1,25 @@
+baseURL = "https://free-tools.pages.dev/"
+locale = "zh-cn"                     # 替换原来的 languageCode
+title = "创作者工具箱 - 免费在线图片/文件工具"
+theme = "PaperMod"
+
+[params]
+  # 首页欢迎信息（必须是字典格式）
+  [params.homeInfoParams]
+    Title = "欢迎来到创作者工具箱"
+    Content = "免费 · 隐私优先 · 无需上传 — 所有工具均在您自己的浏览器内运行。"
+
+[[menu.main]]
+  name = "在线工具"
+  url = "/tools/"
+  weight = 1
+
+[[menu.main]]
+  name = "博客"
+  url = "/posts/"
+  weight = 2
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
